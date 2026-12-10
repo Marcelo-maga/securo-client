@@ -208,3 +208,15 @@ flowchart TD
     DownloadAll --> ConsolidateSums
     ConsolidateSums --> GhRelease
 ```
+
+---
+
+## 10. Biometric App Lock (`src-tauri/src/app_lock.rs`)
+
+Opt-in lock using **Windows Hello** on Windows and **BiometricPrompt** (with PIN/pattern fallback) on Android. It is enabled in the configuration screen, reachable from the "⚙ App" button on the login and settings pages. Enabling and disabling both require authentication.
+
+- The app starts locked, and locks again after 60 seconds in the background.
+- The lock state lives in Rust: `proxy_api_request` refuses requests while locked.
+- `bridge/app-lock.js` shows the lock screen and holds API requests until unlock, so the frontend does not see errors.
+
+**Scope:** it protects against someone picking up an unlocked device. It does not encrypt the session stored by the WebView. Passkey (WebAuthn) sign-in is not covered, since it needs support in the upstream Securo backend (see issue #13).

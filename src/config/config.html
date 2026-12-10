@@ -49,6 +49,12 @@
             <input id="auto-connect" type="checkbox" />
             <span data-i18n="autoConnectLabel">Entrar automaticamente ao abrir o app</span>
           </label>
+
+          <label for="app-lock" id="app-lock-row" class="checkbox-row hidden">
+            <input id="app-lock" type="checkbox" />
+            <span data-i18n="appLockLabel">Bloquear com biometria / Windows Hello</span>
+          </label>
+          <p id="app-lock-status" class="status error" role="status" aria-live="polite"></p>
         </div>
 
         <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -87,5 +93,6 @@
       </form>
     </main>
     <script type="module" src="scripts/setup.js"></script>
+    <script type="module" src="scripts/app-lock-settings.js"></script>
   </body>
 </html>

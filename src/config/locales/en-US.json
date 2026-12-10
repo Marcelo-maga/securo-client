@@ -21,6 +21,7 @@
   "certUntrustedHint": "TLS certificate could not be verified. Prefer installing your CA in the OS trust store, or manually enable self-signed certificates only on a trusted network.",
   "cleartextHttpNotice": "Warning: http:// transmits financial data without encryption. Use https:// whenever possible.",
   "tauriUnavailable": "Tauri API is not available.",
+  "appLockLabel": "Lock with biometrics / Windows Hello",
   "connectionError": "Connection error",
   "errors": {
     "INVALID_URL": "Enter a valid URL, including http:// or https://.",
@@ -32,6 +33,8 @@
     "SERVER_HTTP_ERROR": "The server returned HTTP {status}.",
     "CONFIG_SAVE_FAILED": "We could not save the local configuration.",
     "PROXY_FORBIDDEN": "This request was blocked by the client security policy.",
+    "APP_LOCKED": "The app is locked.",
+    "AUTHENTICATION_FAILED": "Could not verify your identity.",
     "UNKNOWN": "We could not connect to this server."
   }
 }
