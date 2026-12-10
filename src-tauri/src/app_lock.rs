@@ -62,6 +62,7 @@ pub fn is_enabled(app: &tauri::AppHandle) -> bool {
         .unwrap_or(false)
 }
 
+#[cfg(any(windows, mobile))]
 fn prompt_reason() -> &'static str {
     let locale = sys_locale::get_locale().unwrap_or_default();
     if locale.to_ascii_lowercase().starts_with("pt") {
