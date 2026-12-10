@@ -45,8 +45,6 @@ Running self-hosted web apps in standard browsers or PWAs often creates friction
 2. Download the installer for your platform:
    - **Windows Desktop:** `.exe` (NSIS Setup) or `.msi` installer (`x64`)
    - **Android (`arm64-v8a`):** Recommended — modern phones and tablets
-   - **Android (`armeabi-v7a`):** Older 32-bit Android devices
-   - **Android (`x86_64`):** Android emulators and Chromebooks
 3. Install the application on your device.
 4. Launch the app, enter your Securo server URL (e.g. `https://securo.homelab.local` or `http://192.168.1.100:8080`), and connect!
 
@@ -128,7 +126,7 @@ npm run artifacts:package
 
 ```bash
 # Initialize Android targets (first time only)
-rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+rustup target add aarch64-linux-android
 npm run tauri -- android init
 npm run android:configure
 

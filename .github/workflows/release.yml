@@ -26,16 +26,6 @@ on:
         options:
           - "release"
           - "debug"
-      android_arch:
-        description: "Android target architecture (when building Android)"
-        required: false
-        default: "all"
-        type: choice
-        options:
-          - "all"
-          - "aarch64"
-          - "armv7"
-          - "x86_64"
       securo_ref:
         description: "Optional upstream Securo git tag or commit SHA to pin"
         required: false
@@ -183,41 +173,16 @@ jobs:
           retention-days: 14
 
   # =========================================================================
-  # 2. ANDROID MOBILE BUILD (APK Matrix: arm64-v8a, armeabi-v7a, x86_64)
+  # 2. ANDROID MOBILE BUILD (APK arm64-v8a)
   # =========================================================================
   android:
-    name: Android APK (${{ matrix.arch }})
+    name: Android APK (arm64-v8a)
     needs: [prepare-frontend]
     if: github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'android'
     runs-on: ubuntu-22.04
-    strategy:
-      fail-fast: false
-      matrix:
-        arch: ${{ (github.event_name != 'workflow_dispatch' || inputs.android_arch == 'all' || inputs.android_arch == '') && fromJSON('["aarch64", "armv7", "x86_64"]') || fromJSON(format('["{0}"]', inputs.android_arch)) }}
     steps:
       - name: Checkout native client
         uses: actions/checkout@v7
-
-      - name: Resolve target architecture
-        id: target-map
-        shell: bash
-        env:
-          MATRIX_ARCH: ${{ matrix.arch }}
-        run: |
-          case "$MATRIX_ARCH" in
-            armv7)
-              echo "rust_target=armv7-linux-androideabi" >> "$GITHUB_OUTPUT"
-              echo "tauri_target=armv7" >> "$GITHUB_OUTPUT"
-              ;;
-            x86_64)
-              echo "rust_target=x86_64-linux-android" >> "$GITHUB_OUTPUT"
-              echo "tauri_target=x86_64" >> "$GITHUB_OUTPUT"
-              ;;
-            *)
-              echo "rust_target=aarch64-linux-android" >> "$GITHUB_OUTPUT"
-              echo "tauri_target=aarch64" >> "$GITHUB_OUTPUT"
-              ;;
-          esac
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -256,13 +221,13 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ steps.target-map.outputs.rust_target }}
+          targets: aarch64-linux-android
 
       - name: Rust Cache
         uses: swatinem/rust-cache@v2
         with:
           workspaces: "src-tauri -> target"
-          key: android-${{ matrix.arch }}
+          key: android-aarch64
 
       - name: Initialize Android project
         run: npm run tauri -- android init
@@ -277,7 +242,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          TAURI_TARGET: ${{ steps.target-map.outputs.tauri_target }}
+          TAURI_TARGET: aarch64
           INPUT_BUILD_TYPE: ${{ inputs.build_type }}
         run: |
           set -euo pipefail
@@ -316,13 +281,13 @@ jobs:
 
       - name: Package artifacts and calculate SHA-256 checksums
         env:
-          TAURI_TARGET: ${{ steps.target-map.outputs.tauri_target }}
+          TAURI_TARGET: aarch64
         run: npm run artifacts:package
 
       - name: Upload APK build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: securo-android-${{ steps.target-map.outputs.tauri_target }}
+          name: securo-android-aarch64
           path: artifacts/*
           retention-days: 14
 
