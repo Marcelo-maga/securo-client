@@ -221,3 +221,15 @@ On startup (release builds only) the client checks for a newer version in the ba
 | **Android** | GitHub `releases/latest` API | The APK matching the device ABI is opened in the system browser; Android verifies the signing certificate on install |
 
 The release workflow signs the installers using the `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` secrets, and `scripts/generate-update-manifest.mjs` writes `latest.json`. The matching public key lives in `tauri.conf.json`. **Losing the private key means installed clients can no longer auto-update.** Local builds do not need it: updater artifacts are only enabled through `src-tauri/tauri.updater.conf.json`.
+
+---
+
+## 10. Biometric App Lock (`src-tauri/src/app_lock.rs`)
+
+Opt-in lock using **Windows Hello** on Windows and **BiometricPrompt** (with PIN/pattern fallback) on Android. It is enabled in the configuration screen, reachable from the "⚙ App" button on the login and settings pages. Enabling and disabling both require authentication.
+
+- The app starts locked, and locks again after 60 seconds in the background.
+- The lock state lives in Rust: `proxy_api_request` refuses requests while locked.
+- `bridge/app-lock.js` shows the lock screen and holds API requests until unlock, so the frontend does not see errors.
+
+**Scope:** it protects against someone picking up an unlocked device. It does not encrypt the session stored by the WebView. Passkey (WebAuthn) sign-in is not covered, since it needs support in the upstream Securo backend (see issue #13).

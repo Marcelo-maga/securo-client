@@ -15,6 +15,8 @@ pub enum ErrorCode {
     ProxyForbidden,
     UpdateCheckFailed,
     UpdateInstallFailed,
+    AppLocked,
+    AuthenticationFailed,
 }
 
 #[derive(Debug, Serialize)]

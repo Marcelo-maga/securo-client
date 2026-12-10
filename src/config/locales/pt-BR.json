@@ -27,6 +27,7 @@
   "updateAvailable": "A versão {version} está disponível.",
   "installUpdate": "Instalar {version}",
   "installingUpdate": "Baixando atualização...",
+  "appLockLabel": "Bloquear com biometria / Windows Hello",
   "connectionError": "Erro de conexão",
   "errors": {
     "INVALID_URL": "Informe uma URL válida, incluindo http:// ou https://.",
@@ -40,6 +41,8 @@
     "PROXY_FORBIDDEN": "Esta requisição foi bloqueada pela política de segurança do cliente.",
     "UPDATE_CHECK_FAILED": "Não foi possível verificar atualizações.",
     "UPDATE_INSTALL_FAILED": "Não foi possível instalar a atualização.",
+    "APP_LOCKED": "O app está bloqueado.",
+    "AUTHENTICATION_FAILED": "Não foi possível confirmar sua identidade.",
     "UNKNOWN": "Não foi possível conectar ao servidor."
   }
 }

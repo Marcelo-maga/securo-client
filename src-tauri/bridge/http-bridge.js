@@ -1,4 +1,6 @@
 import { fetch as nativeFetch } from "@tauri-apps/plugin-http";
+import { createAppLock } from "./app-lock.js";
+import { installClientMenu } from "./client-menu.js";
 
 function hasEncodedDotSegment(rawUrl) {
   return /%2e/i.test(rawUrl);
@@ -319,6 +321,9 @@ export function installHttpBridge(win = typeof window !== "undefined" ? window :
     return settingsPromise;
   }
 
+  const appLock = createAppLock(win, getInvoke());
+  installClientMenu(win, getInvoke());
+
   // Proactively pre-cache connection settings so initial frontend requests don't block
   try {
     getSettings().catch(() => {});
@@ -351,6 +356,7 @@ export function installHttpBridge(win = typeof window !== "undefined" ? window :
             : input?.url || null
           : null;
       if (!targetUrl) return browserFetch(input, init);
+      await appLock.whenUnlocked();
       try {
         const res = await sendViaTauriProxy(targetUrl, init || {}, settings, invoke);
         return res.toFetchResponse();
@@ -531,6 +537,12 @@ export function installHttpBridge(win = typeof window !== "undefined" ? window :
       if (!targetUrl) return this._fail(new Error("No Securo server is configured."));
 
       this._controller = new AbortController();
+      await appLock.whenUnlocked();
+      if (this._controller.signal.aborted) {
+        const abortErr = new Error("Request aborted");
+        abortErr.name = "AbortError";
+        return this._fail(abortErr);
+      }
       if (this.timeout > 0) {
         this._timer = setTimeout(() => {
           this._timedOut = true;
