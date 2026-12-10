@@ -185,7 +185,7 @@ flowchart TD
 
     subgraph BuildJobs["Stage 1: Parallel Native Platform Compilation"]
         WindowsJob["windows Job\n(windows-latest)\n- Download staged-frontend (dist/)\n- rust-cache (windows-x64)\n- tauri build (NSIS .exe & MSI)"]
-        AndroidJob["android Matrix\n(ubuntu-22.04 × aarch64 / armv7 / x86_64)\n- Download staged-frontend (dist/)\n- rust-cache per arch & Gradle cache\n- tauri android build & apksigner"]
+        AndroidJob["android Job\n(ubuntu-22.04 × aarch64)\n- Download staged-frontend (dist/)\n- rust-cache & Gradle cache\n- tauri android build & apksigner"]
         MacOSJob["macos Job (Future)\n(macos-latest)\n- Download staged-frontend (dist/)\n- Universal DMG"]
         LinuxJob["linux Job (Future)\n(ubuntu-22.04)\n- Download staged-frontend (dist/)\n- DEB & AppImage"]
     end

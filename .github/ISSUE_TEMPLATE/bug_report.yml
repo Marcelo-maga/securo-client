@@ -26,8 +26,6 @@ body:
         - Windows Desktop (x64)
         - Linux / macOS Desktop (Source Build)
         - Android (arm64-v8a)
-        - Android (armeabi-v7a)
-        - Android (x86_64)
         - Other
     validations:
       required: true

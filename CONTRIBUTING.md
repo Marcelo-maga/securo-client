@@ -80,7 +80,7 @@ npm run desktop:build
 Add the Android Rust targets and initialize the Android project directory (first time only):
 
 ```bash
-rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+rustup target add aarch64-linux-android
 npm run tauri -- android init
 npm run android:configure
 ```
