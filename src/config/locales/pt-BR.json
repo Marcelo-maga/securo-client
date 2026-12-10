@@ -21,6 +21,12 @@
   "certUntrustedHint": "O certificado TLS não pôde ser verificado. Prefira instalar a CA no sistema operacional ou marque manualmente o uso de certificado autoassinado apenas em redes confiáveis.",
   "cleartextHttpNotice": "Aviso: conexões http:// trafegam dados financeiros sem criptografia. Prefira https:// sempre que possível.",
   "tauriUnavailable": "A API do Tauri não está disponível.",
+  "checkUpdates": "Verificar atualizações",
+  "checkingUpdates": "Verificando atualizações...",
+  "upToDate": "Você já está na versão mais recente ({currentVersion}).",
+  "updateAvailable": "A versão {version} está disponível.",
+  "installUpdate": "Instalar {version}",
+  "installingUpdate": "Baixando atualização...",
   "connectionError": "Erro de conexão",
   "errors": {
     "INVALID_URL": "Informe uma URL válida, incluindo http:// ou https://.",
@@ -32,6 +38,8 @@
     "SERVER_HTTP_ERROR": "O servidor respondeu com HTTP {status}.",
     "CONFIG_SAVE_FAILED": "Não foi possível salvar a configuração local.",
     "PROXY_FORBIDDEN": "Esta requisição foi bloqueada pela política de segurança do cliente.",
+    "UPDATE_CHECK_FAILED": "Não foi possível verificar atualizações.",
+    "UPDATE_INSTALL_FAILED": "Não foi possível instalar a atualização.",
     "UNKNOWN": "Não foi possível conectar ao servidor."
   }
 }

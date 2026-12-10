@@ -156,14 +156,20 @@ jobs:
         shell: pwsh
         env:
           INPUT_BUILD_TYPE: ${{ inputs.build_type }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
           $BuildType = if ($env:INPUT_BUILD_TYPE) { $env:INPUT_BUILD_TYPE } else { "release" }
           if ($BuildType -eq "debug") {
             Write-Host "::notice ::Building Windows desktop application in debug mode..."
             npm run tauri -- build --debug
           } else {
+            if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {
+              Write-Host "::error ::Release mode requires the TAURI_SIGNING_PRIVATE_KEY secret to sign updater bundles."
+              exit 1
+            }
             Write-Host "::notice ::Building Windows desktop application in release mode (NSIS + MSI)..."
-            npm run tauri -- build
+            npm run tauri -- build --config src-tauri/tauri.updater.conf.json
           }
 
       - name: Package Windows artifacts and calculate SHA-256 checksums
@@ -421,6 +427,13 @@ jobs:
           pattern: securo-*
           path: release-artifacts
           merge-multiple: true
+
+      - name: Generate desktop updater manifest (latest.json)
+        if: needs.windows.result == 'success' && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release') && inputs.build_type != 'debug'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name || github.ref_name }}
+          RELEASE_NOTES: ${{ github.event.release.body }}
+        run: node scripts/generate-update-manifest.mjs release-artifacts "$RELEASE_TAG"
 
       - name: Consolidate SHA-256 checksums across all release assets
         shell: bash

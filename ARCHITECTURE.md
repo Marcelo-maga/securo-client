@@ -208,3 +208,16 @@ flowchart TD
     DownloadAll --> ConsolidateSums
     ConsolidateSums --> GhRelease
 ```
+
+---
+
+## 9. In-App Updates (`src-tauri/src/updater.rs`)
+
+On startup (release builds only) the client checks for a newer version in the background and offers it through a native dialog. The configuration screen also has a "Check for updates" button. Failures are silent at startup.
+
+| Platform | Source | Install |
+| :--- | :--- | :--- |
+| **Windows** | `latest.json` attached to the latest GitHub release | Tauri updater downloads the NSIS/MSI installer, verifies its minisign signature and restarts |
+| **Android** | GitHub `releases/latest` API | The APK matching the device ABI is opened in the system browser; Android verifies the signing certificate on install |
+
+The release workflow signs the installers using the `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` secrets, and `scripts/generate-update-manifest.mjs` writes `latest.json`. The matching public key lives in `tauri.conf.json`. **Losing the private key means installed clients can no longer auto-update.** Local builds do not need it: updater artifacts are only enabled through `src-tauri/tauri.updater.conf.json`.

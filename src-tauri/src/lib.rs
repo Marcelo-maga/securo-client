@@ -1,5 +1,7 @@
 mod commands;
 mod errors;
+mod release_feed;
+mod updater;
 
 use tauri::Manager;
 use tauri_plugin_store::StoreExt;
@@ -10,6 +12,8 @@ pub fn run() {
         .manage(commands::SecurityState::default())
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_store::Builder::default().build())
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_opener::init())
         .on_page_load(|webview, payload| {
             if let Some(state) = webview.try_state::<commands::SecurityState>() {
                 state.record_page_load(webview.label(), payload.url().path());
@@ -60,6 +64,11 @@ pub fn run() {
                 }
             }
 
+            #[cfg(desktop)]
+            app.handle()
+                .plugin(tauri_plugin_updater::Builder::new().build())?;
+            updater::spawn_startup_check(app.handle().clone());
+
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -70,7 +79,9 @@ pub fn run() {
             commands::clear_server_url,
             commands::activate_app_window,
             commands::open_config_window,
-            commands::set_auto_connect
+            commands::set_auto_connect,
+            updater::check_for_update,
+            updater::install_update
         ])
         .run(tauri::generate_context!())
         .unwrap_or_else(|error| eprintln!("error while running tauri application: {error}"));
