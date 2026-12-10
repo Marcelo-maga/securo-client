@@ -106,8 +106,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Only the native code is under test, so an empty page stands in for the upstream UI
       - name: Stage placeholder frontend
-        run: npm run frontend:stage -- --allow-fallback
+        run: |
+          mkdir -p .securo-frontend/dist
+          echo '<!doctype html><html><head></head><body></body></html>' > .securo-frontend/dist/index.html
+          npm run frontend:stage
 
       - name: Set up Java
         uses: actions/setup-java@v6
