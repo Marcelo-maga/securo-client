@@ -2,6 +2,14 @@
 
 All notable changes to the Securo Client project are documented in this file.
 
+## [0.10.1](https://github.com/Marcelo-maga/securo-client/compare/v0.10.0...v0.10.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **android:** open straight into the app when auto-connect is enabled ([#16](https://github.com/Marcelo-maga/securo-client/issues/16)) ([96384f2](https://github.com/Marcelo-maga/securo-client/commit/96384f24ae31322ba2b5798e7d6a57565b589135))
+* **ci:** build only the arm64-v8a Android APK ([#17](https://github.com/Marcelo-maga/securo-client/issues/17)) ([3d24b11](https://github.com/Marcelo-maga/securo-client/commit/3d24b11d407b7f1b04ca5a110015ecbca7ce5cfc))
+
 # [0.10.0](https://github.com/Marcelo-maga/securo-client/compare/v0.9.0...v0.10.0) (2026-12-10)
 
 
