@@ -49,6 +49,7 @@ jobs:
           node --check scripts/generate-icons.mjs
           node --check scripts/package-artifacts.mjs
           node --check scripts/bump-version.mjs
+          node --check scripts/generate-update-manifest.mjs
 
       - name: Verify HTTP Bridge bundling
         run: npx esbuild src-tauri/bridge/http-bridge.js --bundle --format=iife --platform=browser --define:__SECURO_DEV__=false --outfile=/tmp/bridge-test.js

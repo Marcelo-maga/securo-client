@@ -13,6 +13,8 @@ pub enum ErrorCode {
     ServerHttpError,
     ConfigSaveFailed,
     ProxyForbidden,
+    UpdateCheckFailed,
+    UpdateInstallFailed,
 }
 
 #[derive(Debug, Serialize)]
