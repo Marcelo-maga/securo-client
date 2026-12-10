@@ -35,6 +35,15 @@
   "plugins": {
     "http": {
       "scopeRedirects": true
+    },
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDc1QjZFNTc2NUZDMDY0RTgKUldUb1pNQmZkdVcyZGFEZFRtVkdIdHNNZTlRa2tOMHJiMWJTMWhSaFA4bWszVitMOG8zZTYwdk4K",
+      "endpoints": [
+        "https://github.com/Marcelo-maga/securo-client/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
     }
   },
   "bundle": {

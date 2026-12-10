@@ -49,6 +49,12 @@
             <input id="auto-connect" type="checkbox" />
             <span data-i18n="autoConnectLabel">Entrar automaticamente ao abrir o app</span>
           </label>
+
+          <label for="app-lock" id="app-lock-row" class="checkbox-row hidden">
+            <input id="app-lock" type="checkbox" />
+            <span data-i18n="appLockLabel">Bloquear com biometria / Windows Hello</span>
+          </label>
+          <p id="app-lock-status" class="status error" role="status" aria-live="polite"></p>
         </div>
 
         <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -85,7 +91,14 @@
           Trocar servidor
         </button>
       </form>
+
+      <section class="updates">
+        <button id="update-button" type="button" class="btn-link" data-i18n="checkUpdates">Verificar atualizações</button>
+        <p id="update-status" class="update-status" role="status" aria-live="polite"></p>
+      </section>
     </main>
     <script type="module" src="scripts/setup.js"></script>
+    <script type="module" src="scripts/updates.js"></script>
+    <script type="module" src="scripts/app-lock-settings.js"></script>
   </body>
 </html>

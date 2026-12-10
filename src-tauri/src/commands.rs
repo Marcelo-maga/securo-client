@@ -10,7 +10,7 @@ use tauri_plugin_store::StoreExt;
 
 use crate::errors::{AppError, ErrorCode};
 
-const STORE_FILE: &str = "config.json";
+pub const STORE_FILE: &str = "config.json";
 const SERVER_URL_KEY: &str = "server_url";
 const ALLOW_INVALID_CERTS_KEY: &str = "allow_invalid_certs";
 const AUTO_CONNECT_KEY: &str = "auto_connect";
@@ -237,7 +237,7 @@ pub fn validate_config_access(
     }
 }
 
-fn ensure_config_context(
+pub fn ensure_config_context(
     app: &tauri::AppHandle,
     webview: &tauri::WebviewWindow,
 ) -> Result<(), AppError> {
@@ -717,6 +717,8 @@ pub async fn proxy_api_request(
     headers: Vec<(String, String)>,
     body: Option<Vec<u8>>,
 ) -> Result<ProxyHttpResponse, AppError> {
+    app.state::<crate::app_lock::LockState>()
+        .ensure_unlocked()?;
     let settings = get_connection_settings(app.clone())?;
     let raw_server_url = settings.server_url.ok_or_else(|| {
         AppError::with_details(ErrorCode::InvalidUrl, "No Securo server is configured.")

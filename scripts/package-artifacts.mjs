@@ -195,6 +195,12 @@ export function packageArtifacts({
       fs.copyFileSync(bundlePath, destPath);
       console.log(`Copied Desktop Bundle: ${fileName} -> ${newFileName}`);
 
+      // Updater signature (only present when built with createUpdaterArtifacts)
+      if (fs.existsSync(`${bundlePath}.sig`)) {
+        fs.copyFileSync(`${bundlePath}.sig`, `${destPath}.sig`);
+        packagedFiles.push(`${destPath}.sig`);
+      }
+
       const hash = computeSha256(fs.readFileSync(destPath));
       checksumLines.push(`${hash}  ${newFileName}`);
       packagedFiles.push(destPath);

@@ -1,5 +1,8 @@
+mod app_lock;
 mod commands;
 mod errors;
+mod release_feed;
+mod updater;
 
 use tauri::Manager;
 use tauri_plugin_store::StoreExt;
@@ -8,14 +11,22 @@ use tauri_plugin_store::StoreExt;
 pub fn run() {
     tauri::Builder::default()
         .manage(commands::SecurityState::default())
+        .manage(app_lock::LockState::default())
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_store::Builder::default().build())
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_opener::init())
         .on_page_load(|webview, payload| {
             if let Some(state) = webview.try_state::<commands::SecurityState>() {
                 state.record_page_load(webview.label(), payload.url().path());
             }
         })
         .setup(|app| {
+            #[cfg(mobile)]
+            app.handle().plugin(tauri_plugin_biometric::init())?;
+            app.state::<app_lock::LockState>()
+                .lock_if_enabled(app_lock::is_enabled(app.handle()));
+
             let store = app.store("config.json").ok();
             let saved_server_url = store
                 .as_ref()
@@ -60,6 +71,11 @@ pub fn run() {
                 }
             }
 
+            #[cfg(desktop)]
+            app.handle()
+                .plugin(tauri_plugin_updater::Builder::new().build())?;
+            updater::spawn_startup_check(app.handle().clone());
+
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -70,7 +86,13 @@ pub fn run() {
             commands::clear_server_url,
             commands::activate_app_window,
             commands::open_config_window,
-            commands::set_auto_connect
+            commands::set_auto_connect,
+            updater::check_for_update,
+            updater::install_update,
+            app_lock::get_app_lock_status,
+            app_lock::unlock_app,
+            app_lock::lock_app,
+            app_lock::set_app_lock
         ])
         .run(tauri::generate_context!())
         .unwrap_or_else(|error| eprintln!("error while running tauri application: {error}"));
