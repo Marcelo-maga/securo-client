@@ -2,6 +2,13 @@
 
 All notable changes to the Securo Client project are documented in this file.
 
+# [0.10.0](https://github.com/Marcelo-maga/securo-client/compare/v0.9.0...v0.10.0) (2026-12-10)
+
+
+### Features
+
+* auto-update and biometric app lock ([#14](https://github.com/Marcelo-maga/securo-client/issues/14)) ([e4fcee1](https://github.com/Marcelo-maga/securo-client/commit/e4fcee194bcb5486b6fee859727897690e8fa816))
+
 # [0.9.0](https://github.com/Marcelo-maga/securo-client/compare/v0.8.0...v0.9.0) (2026-12-05)
 
 
