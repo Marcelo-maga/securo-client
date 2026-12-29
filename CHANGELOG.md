@@ -2,6 +2,13 @@
 
 All notable changes to the Securo Client project are documented in this file.
 
+# [0.14.0](https://github.com/Marcelo-maga/securo-client/compare/v0.13.0...v0.14.0) (2026-12-29)
+
+
+### Features
+
+* **upstream:** update frontend to securo v0.29.0 ([f1eb9fa](https://github.com/Marcelo-maga/securo-client/commit/f1eb9fa14ce34d9739b3a02590aeceacad2d00b6))
+
 # [0.13.0](https://github.com/Marcelo-maga/securo-client/compare/v0.12.0...v0.13.0) (2026-12-22)
 
 
